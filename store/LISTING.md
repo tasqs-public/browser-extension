@@ -6,7 +6,7 @@ Everything the developer dashboard asks for, in the order its tabs ask for it. I
 
 ## Upload day, in order
 
-**Status 2026-11-28:** uploaded. Store id `obdjfhbpneocbjomobholklbhafphbao`; its redirect URI was added to the OAuth client the same day (step 3 done). "Verified CRX uploads" left off for now (it would require every update to be signed with a developer-held key before upload).
+**Status 2026-11-28:** uploaded and **submitted for review** (Unlisted). Store id `obdjfhbpneocbjomobholklbhafphbao`; its redirect URI was added to the OAuth client the same day (step 3 done). "Verified CRX uploads" left off for now (it would require every update to be signed with a developer-held key before upload).
 
 1. `node test/run.mjs` → all passed. `node scripts/build.mjs` → `dist/chrome.zip`.
 2. Dashboard → **New item** → upload `dist/chrome.zip`. The store now shows the item's **ID** (32 lowercase letters). Copy it.
@@ -88,7 +88,20 @@ Add tasks to the user's Tasqs account from the current page: a toolbar popup, ke
 | `alarms` | Refresh the toolbar badge count every 15 minutes (can be turned off in the extension's settings). |
 | `storage` | Keep the user's sign-in token and preferences (chosen list, badge source) locally. |
 | `identity` | `launchWebAuthFlow` for OAuth sign-in against tasqs.com (authorization code + PKCE). |
-| Host `https://tasqs.com/*` | The Tasqs API the extension creates tasks through and reads today's counts from. No other host. |
+| Host `https://tasqs.com/*` | See the full text below (the dashboard warns "Due to the Host Permission, your extension may require an in-depth review" for ANY host pattern; the detail is for the reviewer). |
+
+**Host permission justification, as submitted 2026-11-28** (≤1,000 characters)
+
+```
+The only host is https://tasqs.com/* — the developer's own service. No other site, no wildcard hosts, and no content_scripts entry exists in the manifest.
+
+It is needed for cross-origin fetch from the extension's popup and service worker to Tasqs' own API, which does not send CORS headers:
+- POST https://tasqs.com/v1/capture — creates the one task the user typed.
+- GET https://tasqs.com/v1/me/summary — the user's lists and today's count, for the list picker and the toolbar badge.
+- POST https://tasqs.com/oauth/token — exchanges and refreshes the user's own OAuth token (authorization code + PKCE).
+
+The permission is not used to read, modify or inject into any web page, including pages on tasqs.com. Page data (title, URL, selected text) comes only from activeTab at the moment the user invokes the extension. No remote code is loaded from this host; all code is in the package.
+```
 
 **Are you using remote code?** No. All code is in the package; no external scripts, no eval, no WebAssembly from the network.
 
