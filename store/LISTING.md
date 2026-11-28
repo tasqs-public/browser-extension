@@ -6,6 +6,8 @@ Everything the developer dashboard asks for, in the order its tabs ask for it. I
 
 ## Upload day, in order
 
+**Status 2026-11-28:** uploaded. Store id `obdjfhbpneocbjomobholklbhafphbao`; its redirect URI was added to the OAuth client the same day (step 3 done). "Verified CRX uploads" left off for now (it would require every update to be signed with a developer-held key before upload).
+
 1. `node test/run.mjs` → all passed. `node scripts/build.mjs` → `dist/chrome.zip`.
 2. Dashboard → **New item** → upload `dist/chrome.zip`. The store now shows the item's **ID** (32 lowercase letters). Copy it.
 3. On the Tasqs server (before anyone installs): `php tools/add-oauth-redirect.php 7291a13b99824299fbe971c9bb409e54 https://<store-id>.chromiumapp.org/` — the store-installed copy signs in through this redirect; the pinned dev id keeps working alongside.
@@ -47,7 +49,7 @@ Open source: github.com/tasqs-public/browser-extension
 **Category:** Productivity → Workflow & Planning
 **Language:** English (United States)
 
-**Icon:** `assets/icons/icon-128.png` (128×128)
+**Store icon** (128×128, uploaded on this tab; separate from the icons inside the package): artwork at 96×96 with a 16px transparent margin, per the store's guidance. The one uploaded 2026-11-28 was made from the Tasqs app icon (dark tile, white T, yellow dot), not from `assets/icons/icon-128.png` (yellow tile), so the listing and the toolbar button differ.
 
 **Screenshots** (1280×800, upload in this order; the store shows the first one in search):
 
@@ -62,7 +64,7 @@ Open source: github.com/tasqs-public/browser-extension
 **Small promo tile** (440×280): `dist/store/tile-440x280.png`. Marquee (1400×560) — skip; optional.
 
 **Official URL:** https://tasqs.com (verify the site in Search Console if the dashboard asks — it's the same Google account)
-**Homepage URL:** https://tasqs.com/guide.php#browser-extension
+**Homepage URL:** https://tasqs.com (not the guide page: `guide.php` needs a login, so a reviewer or shopper would land on a sign-in wall)
 **Support URL:** https://tasqs.com/contact.php
 
 ---
