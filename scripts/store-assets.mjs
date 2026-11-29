@@ -75,7 +75,7 @@ function stage({ headline, sub, omnibox = null, badge = '', menu = null, popup =
   .band { height: 118px; padding: 30px 48px 0; color: #fff; }
   .band h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
   .band p { margin: 6px 0 0; font-size: 16px; color: #9AA0B2; }
-  .band .mark { display: inline-flex; width: 30px; height: 30px; border-radius: 8px; background: #FFD60A; color: #111318; font-weight: 800; align-items: center; justify-content: center; vertical-align: -6px; margin-right: 10px; }
+  .band .mark { display: inline-block; width: 30px; height: 30px; border-radius: 8px; vertical-align: -6px; margin-right: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
   .frame { position: absolute; left: 48px; top: 118px; width: 1184px; height: 720px; background: #fff; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
   .tabs { height: 40px; background: #DEE1E6; display: flex; align-items: flex-end; padding: 0 12px; gap: 6px; }
   .tab { height: 32px; padding: 0 16px; background: #fff; border-radius: 8px 8px 0 0; display: flex; align-items: center; font-size: 12px; color: #3C4043; gap: 8px; }
@@ -129,7 +129,7 @@ function stage({ headline, sub, omnibox = null, badge = '', menu = null, popup =
   .ctx div .k { float: right; color: inherit; opacity: .6; }
   .tip { position: absolute; background: #202124; color: #fff; font-size: 12px; padding: 7px 10px; border-radius: 6px; z-index: 6; }
   </style></head><body>
-  <div class="band"><h1><span class="mark">T</span>${headline}</h1><p>${sub}</p></div>
+  <div class="band"><h1><img class="mark" src="${icon128}" alt="">${headline}</h1><p>${sub}</p></div>
   <div class="frame">
     <div class="tabs"><div class="tab"><span class="fav"></span>Pricing – Northwind Analytics</div></div>
     <div class="bar">
@@ -233,13 +233,13 @@ await tile.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; } html, body { margin: 0; }
   body { width: 440px; height: 280px; background: #111318; font-family: ${FONT}; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 36px; }
   .brand { display: flex; align-items: center; gap: 14px; }
-  .mark { width: 52px; height: 52px; border-radius: 14px; background: #FFD60A; color: #111318; font-weight: 800; font-size: 30px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .mark { width: 52px; height: 52px; border-radius: 14px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
   .name { font-size: 27px; font-weight: 800; letter-spacing: -.6px; }
   .tag { margin-top: 20px; font-size: 16px; line-height: 1.5; color: #C9CDD8; }
   .tag code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #1F2330; padding: 1px 7px; border-radius: 5px; color: #FFD60A; font-size: 15px; }
   .fine { margin-top: 18px; font-size: 13px; color: #7A8194; }
 </style></head><body>
-  <div class="brand"><div class="mark">T</div><div class="name">Tasqs Quick Add</div></div>
+  <div class="brand"><img class="mark" src="${icon128}" alt=""><div class="name">Tasqs Quick Add</div></div>
   <div class="tag">Add a task from any page.<br>Toolbar button · Alt+Shift+T · right-click · <code>tq</code> in the address bar.</div>
   <div class="fine">Free on every plan · tasqs.com</div>
 </body></html>`);

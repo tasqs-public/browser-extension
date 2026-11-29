@@ -8,7 +8,7 @@ Everything the developer dashboard asks for, in the order its tabs ask for it. I
 
 **Status 2026-11-28:** uploaded and **submitted for review** (Unlisted). Store id `obdjfhbpneocbjomobholklbhafphbao`; its redirect URI was added to the OAuth client the same day (step 3 done). "Verified CRX uploads" left off for now (it would require every update to be signed with a developer-held key before upload).
 
-**Status 2026-11-29:** 1.0.0 approved ("published and unlisted") and tested from the store. Switching to Public asks for a new review, so **1.0.1** goes up with it: the packaged icons (16/32/48/128) are now the Tasqs app icon (dark tile, white T, yellow dot) instead of the yellow tile, so the toolbar button matches the store icon and the yellow badge stands out against it. No code or permission change. Screenshots regenerated (the toolbar icon appears in them).
+**Status 2026-11-29:** 1.0.0 approved ("published and unlisted") and tested from the store. Switching to Public asks for a new review, so **1.0.1** goes up with it: the packaged icons (16/32/48/128) are now the Tasqs app icon (dark tile, white T, yellow dot) instead of the yellow tile, so the toolbar button matches the store icon and the yellow badge stands out against it. The small mark in the popup and settings headers is the same icon (was a yellow CSS tile). No behaviour or permission change. Screenshots and the promo tile regenerated (the icon appears in all of them).
 
 1. `node test/run.mjs` → all passed. `node scripts/build.mjs` → `dist/chrome.zip`.
 2. Dashboard → **New item** → upload `dist/chrome.zip`. The store now shows the item's **ID** (32 lowercase letters). Copy it.

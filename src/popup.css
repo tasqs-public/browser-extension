@@ -30,7 +30,9 @@ kbd { font: 700 11px/1 inherit; padding: 2px 6px; border: 1px solid var(--border
 .qa { display: flex; flex-direction: column; }
 .qa__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 12px; border-bottom: 1px solid var(--border); }
 .qa__brand { display: flex; align-items: center; gap: 10px; }
-.qa__mark { width: 28px; height: 28px; border-radius: 8px; background: var(--yellow); color: #111318; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; }
+/* The Tasqs app icon (the same artwork as the toolbar button). The hairline
+   keeps the dark tile's edge visible on a dark surface. */
+.qa__mark { width: 28px; height: 28px; border-radius: 8px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .qa__title { font-weight: 800; font-size: 15px; letter-spacing: -.2px; }
 .qa__sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
 .qa__headbtns { display: flex; gap: 4px; }
