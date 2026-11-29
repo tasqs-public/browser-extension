@@ -63,7 +63,9 @@ Open source: github.com/tasqs-public/browser-extension
 | `dist/store/4-right-click.png` | The context-menu entry on a selection |
 | `dist/store/5-badge.png` | The badge and the Settings page |
 
-**Small promo tile** (440×280): `dist/store/tile-440x280.png`. Marquee (1400×560) — skip; optional.
+**Small promo tile** (440×280): `dist/store/tile-440x280.png`.
+
+**Marquee promo tile** (1400×560, optional): `dist/store/marquee-1400x560.png`. Shown only if the store's editors feature the extension (home or category carousel); never on the listing page. Uploaded so the extension is eligible.
 
 **Official URL:** https://tasqs.com (verify the site in Search Console if the dashboard asks — it's the same Google account)
 **Homepage URL:** https://tasqs.com (not the guide page: `guide.php` needs a login, so a reviewer or shopper would land on a sign-in wall)

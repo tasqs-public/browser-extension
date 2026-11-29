@@ -10,6 +10,7 @@
 //     4-right-click.png  the context-menu entry on a selection
 //     5-badge.png        the toolbar badge + the Settings badge section
 //   440x280 small promo tile:  tile-440x280.png
+//   1400x560 marquee tile:      marquee-1400x560.png (optional; used only if the store features the extension)
 //
 //   PLAYWRIGHT_MODULE=/path/to/playwright node scripts/store-assets.mjs
 //
@@ -245,6 +246,38 @@ await tile.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
 </body></html>`);
 await tile.screenshot({ path: resolve(out, 'tile-440x280.png') });
 
+// Marquee promo tile 1400x560 (optional; only used if the store features the
+// extension). The pitch on the left, the real popup on the right.
+await page.setViewportSize({ width: 1400, height: 560 });
+fr = await show(`<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; } html, body { margin: 0; }
+  body { width: 1400px; height: 560px; overflow: hidden; background: #111318; font-family: ${FONT}; color: #fff; }
+  .glow { position: absolute; right: -180px; top: -220px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,10,.16), rgba(255,214,10,0)); }
+  .left { position: absolute; left: 96px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .mark { width: 68px; height: 68px; border-radius: 18px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  .name { font-size: 34px; font-weight: 800; letter-spacing: -.8px; }
+  h1 { margin: 34px 0 0; font-size: 58px; line-height: 1.06; font-weight: 800; letter-spacing: -1.8px; }
+  h1 span { color: #FFD60A; }
+  .ways { margin-top: 26px; font-size: 21px; line-height: 1.55; color: #C9CDD8; }
+  .ways code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #1F2330; padding: 2px 9px; border-radius: 6px; color: #FFD60A; font-size: 19px; }
+  .fine { margin-top: 24px; font-size: 16px; color: #7A8194; }
+  .popup { position: absolute; right: 120px; top: 50%; transform: translateY(-50%) scale(.84); transform-origin: right center; width: 380px; background: #fff; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
+  .popup iframe { display: block; width: 380px; height: 420px; border: 0; }
+</style></head><body>
+  <div class="glow"></div>
+  <div class="left">
+    <div class="brand"><img class="mark" src="${icon128}" alt=""><div class="name">Tasqs Quick Add</div></div>
+    <h1>Add a task<br>from <span>any page.</span></h1>
+    <div class="ways">Toolbar button · Alt+Shift+T · right-click · <code>tq</code> in the address bar</div>
+    <div class="fine">Free on every plan · tasqs.com</div>
+  </div>
+  <div class="popup"><iframe src="${base}/src/popup.html"></iframe></div>
+</body></html>`);
+await fr.fill('#text', 'Call the dentist tomorrow #errands !high');
+await fit(fr, '.popup iframe');
+await page.screenshot({ path: resolve(out, 'marquee-1400x560.png') });
+
 await browser.close();
 server.close();
-console.log('dist/store/{1-popup,2-saved,3-omnibox,4-right-click,5-badge}.png + tile-440x280.png');
+console.log('dist/store/{1-popup,2-saved,3-omnibox,4-right-click,5-badge}.png + tile-440x280.png + marquee-1400x560.png');
