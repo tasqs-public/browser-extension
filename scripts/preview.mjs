@@ -25,7 +25,7 @@ const stub = `
     storage: { local: area('local'), session: area('session') },
     tabs: { query: async () => [{ id: 1, title: 'Pricing - Acme Corp', url: 'https://acme.com/pricing', windowId: 1 }], create: () => {} },
     scripting: { executeScript: async () => [{ result: 'Team plan: $12 per user per month, billed annually.' }] },
-    runtime: { sendMessage: async () => ({ ok: true }), openOptionsPage: () => {}, getManifest: () => ({ version: '1.0.0' }) },
+    runtime: { sendMessage: async () => ({ ok: true }), openOptionsPage: () => {}, getManifest: () => ({ version: '1.0.1' }) },
     identity: { getRedirectURL: () => 'https://abc.chromiumapp.org/' },
     action: { setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {}, setBadgeTextColor: async () => {}, setTitle: async () => {} },
   };

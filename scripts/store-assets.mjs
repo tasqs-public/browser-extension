@@ -41,7 +41,7 @@ const stub = `
     storage: { local: area('local'), session: area('session') },
     tabs: { query: async () => [{ id: 1, title: 'Pricing – Northwind Analytics', url: 'https://northwind-analytics.example/pricing', windowId: 1 }], create: () => {} },
     scripting: { executeScript: async () => [{ result: 'Team plan: $12 per user per month, billed annually. Includes shared dashboards and SSO.' }] },
-    runtime: { sendMessage: async () => ({ ok: true }), openOptionsPage: () => {}, getManifest: () => ({ version: '1.0.0' }) },
+    runtime: { sendMessage: async () => ({ ok: true }), openOptionsPage: () => {}, getManifest: () => ({ version: '1.0.1' }) },
     identity: { getRedirectURL: () => 'https://abc.chromiumapp.org/' },
     action: { setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {}, setBadgeTextColor: async () => {}, setTitle: async () => {} },
   };

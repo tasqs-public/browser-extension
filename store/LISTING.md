@@ -8,6 +8,8 @@ Everything the developer dashboard asks for, in the order its tabs ask for it. I
 
 **Status 2026-11-28:** uploaded and **submitted for review** (Unlisted). Store id `obdjfhbpneocbjomobholklbhafphbao`; its redirect URI was added to the OAuth client the same day (step 3 done). "Verified CRX uploads" left off for now (it would require every update to be signed with a developer-held key before upload).
 
+**Status 2026-11-29:** 1.0.0 approved ("published and unlisted") and tested from the store. Switching to Public asks for a new review, so **1.0.1** goes up with it: the packaged icons (16/32/48/128) are now the Tasqs app icon (dark tile, white T, yellow dot) instead of the yellow tile, so the toolbar button matches the store icon and the yellow badge stands out against it. No code or permission change. Screenshots regenerated (the toolbar icon appears in them).
+
 1. `node test/run.mjs` → all passed. `node scripts/build.mjs` → `dist/chrome.zip`.
 2. Dashboard → **New item** → upload `dist/chrome.zip`. The store now shows the item's **ID** (32 lowercase letters). Copy it.
 3. On the Tasqs server (before anyone installs): `php tools/add-oauth-redirect.php 7291a13b99824299fbe971c9bb409e54 https://<store-id>.chromiumapp.org/` — the store-installed copy signs in through this redirect; the pinned dev id keeps working alongside.
@@ -49,7 +51,7 @@ Open source: github.com/tasqs-public/browser-extension
 **Category:** Productivity → Workflow & Planning
 **Language:** English (United States)
 
-**Store icon** (128×128, uploaded on this tab; separate from the icons inside the package): artwork at 96×96 with a 16px transparent margin, per the store's guidance. The one uploaded 2026-11-28 was made from the Tasqs app icon (dark tile, white T, yellow dot), not from `assets/icons/icon-128.png` (yellow tile), so the listing and the toolbar button differ.
+**Store icon** (128×128, uploaded on this tab; separate from the icons inside the package): artwork at 96×96 with a 16px transparent margin, per the store's guidance. Made from the Tasqs app icon (dark tile, white T, yellow dot); since 1.0.1 the packaged icons are the same artwork.
 
 **Screenshots** (1280×800, upload in this order; the store shows the first one in search):
 
