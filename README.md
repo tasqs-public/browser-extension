@@ -1,67 +1,88 @@
-# Tasqs Quick Add — browser extension
+# Tasqs Quick Add
 
-Add a task to [Tasqs](https://tasqs.com) from any page: the toolbar button, `Alt+Shift+T`, right-click **Add to Tasqs**, or type `tq` in the address bar. The toolbar badge shows how many tasks are due today. Type naturally (`call dentist tomorrow 2pm #errands @Personal !high`) and Tasqs parses the date, tag, list and priority. The page's title and link come along. Free on every plan.
+A browser extension that adds a task to [Tasqs](https://tasqs.com) from any web page, without leaving it.
 
-Chrome, Edge and Brave today (Manifest V3). The code is Firefox-compatible; an AMO listing is a follow-up.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tasqs-quick-add/obdjfhbpneocbjomobholklbhafphbao)** · free on every Tasqs plan · MIT licensed
 
-## How it works
+This repository is the complete source of the published extension. It is here so you can see exactly what the extension does before you install it, and build it yourself if you want to.
 
-- **No content script, no `tabs` permission.** The extension reads the current tab's title, URL and selected text only when you invoke it (`activeTab` + a one-shot `scripting` call), and sends those details to `tasqs.com` over HTTPS to fill in the task. Nothing is read from pages you don't capture from.
-- **Sign-in is OAuth 2.1 with PKCE** against Tasqs' own server. The extension is a *public, first-party* client: no secret, and a token that can only **add tasks** (`tasks:capture`) and **read today's counts** (`tasks:summary`). It cannot read, edit or delete your tasks. It shows up in your profile's Connected apps card, where you can revoke it.
-- **Capture never fails because the AI did.** If your monthly AI allowance is used up, the task still saves exactly as typed.
-- **The address bar saves on Enter** (`tq call dentist tomorrow #errands`): the suggestion row previews the parse as you type (regex only, no network), the badge flashes ✓, and if the save fails the popup opens with your text and the reason. The page you are on is not attached.
-- **The badge** is a `GET /v1/me/summary` every 15 minutes (`alarms`) and after every save: due today (default), open Shortlist items, or off (off also stops the requests).
-- Two server endpoints: `POST /v1/capture` and `GET /v1/me/summary` — documented at [tasqs.com/api-documentation.php#quick-add](https://tasqs.com/api-documentation.php#quick-add).
+## What it does
 
-## Layout
+- **Toolbar button**, or `Alt+Shift+T`: opens Quick Add. The page's title and link come along, and text you had selected can become the description.
+- **Right-click → Add to Tasqs** on selected text, a link, or the page.
+- **Address bar**: type `tq`, a space, the task, and press Enter. It saves without opening anything.
+- **Badge**: the toolbar icon shows how many tasks are due today (or what is left on your Shortlist). Blank at zero, and it can be turned off.
+
+Type the way you would say it. `call dentist tomorrow #errands @Personal !high` becomes a task with a due date, a tag, a list and a priority.
+
+## What it can and cannot see
+
+- **It reads a page only when you invoke it**, and then only that tab's title, address and selected text. There is no content script and no `tabs` permission, so nothing runs on the pages you browse.
+- **It talks to one host, `tasqs.com`.** No analytics, no third parties, no remote code. Everything it runs is in this repository.
+- **Its access to your account is narrow.** Sign-in is OAuth 2.1 with PKCE. The token it receives can only **add tasks** and **read today's counts**. It cannot read, edit or delete your tasks. It appears under Connected apps in your Tasqs profile, where you can revoke it at any time.
+- **Saving never depends on the AI.** If your monthly AI allowance is used up, the task still saves exactly as typed.
+
+### Permissions, and why each is there
+
+| Permission | Why |
+|---|---|
+| `activeTab`, `scripting` | Read the title, address and selected text of the tab you invoke Quick Add on, at that moment only. |
+| `contextMenus` | The right-click entries. |
+| `omnibox` | The `tq` address-bar keyword. |
+| `alarms` | Refresh the badge every 15 minutes. Turning the badge off stops the requests. |
+| `storage` | Keep your sign-in token and preferences on your device. |
+| `identity` | Open the sign-in window. |
+| Host `https://tasqs.com/*` | The Tasqs API. No other host. |
+
+### Check it yourself
+
+- `manifest.json` lists every permission and has no `content_scripts` entry.
+- Every network request is made from `src/api.js` and `src/auth.js`, and every one goes to `BASE_URL` in `src/config.js`.
+- The only page access is a single `chrome.scripting.executeScript` call in `src/popup.js`, which reads the current selection when you open the popup.
+- It calls three endpoints, `POST /v1/capture`, `GET /v1/me/summary` and `POST /oauth/token`, and opens the Tasqs sign-in page (`/oauth/authorize`) in a browser-managed window. The first two are documented at [tasqs.com/api-documentation.php#quick-add](https://tasqs.com/api-documentation.php#quick-add).
+
+## Source layout
 
 ```
-manifest.json        MV3; "key" pins the development extension id
-src/config.js        BASE_URL, CLIENT_ID (public), scopes
-src/auth.js          PKCE sign-in, single-flight refresh, sign-out
-src/api.js           capture() / summary() / lists() with 401 → refresh → retry once
-src/hint.js          regex preview of the parse (chips as you type) — pure, tested
-src/omnibox.js       the address-bar suggestion text (XML-escaped) — pure, tested
-src/badge.js         badge painter: source pref, value, text, flash — tested
-src/background.js    service worker: context menus, omnibox, badge alarm, the OAuth window, message hub
+manifest.json        Manifest V3
+src/config.js        the Tasqs address, the public client id, the scopes
+src/auth.js          sign-in (PKCE), token refresh, sign-out
+src/api.js           the API calls; one retry after a token refresh
+src/hint.js          the preview chips shown as you type (local, no network)
+src/omnibox.js       the address-bar suggestion text
+src/badge.js         the badge: what it counts and how it is drawn
+src/background.js    service worker: context menus, address bar, badge timer, sign-in window
 src/popup.*          the Quick Add popup
-src/options.*        account, badge source, pointers
-scripts/build.mjs    dist/chrome.zip + dist/firefox.zip (strips the key for the store)
-scripts/store-assets.mjs  the store's screenshots + promo tile, rendered from the real popup → dist/store/
-store/LISTING.md     every field of the Web Store form, and the upload-day order
-test/run.mjs         node test/run.mjs — hint, omnibox text, badge, manifest, api.js refresh single-flight (mock fetch)
+src/options.*        settings: account, badge
+test/run.mjs         tests for the parts that can run outside a browser
+scripts/build.mjs    builds the packages in dist/
 ```
 
-## Develop
+`scripts/` and `store/` also hold a few tools and notes we use to prepare the store listing. They are not part of the extension.
 
-1. `git clone` this repo.
-2. Set `CLIENT_ID` in `src/config.js` to the public client seeded on the server (below).
-3. Chrome → `chrome://extensions` → **Developer mode** → **Load unpacked** → this folder.
-4. The extension id is pinned by the manifest `key`: `hpjnhmjgegghpfjficngmnfbcbefmghd`, so the OAuth redirect `https://hpjnhmjgegghpfjficngmnfbcbefmghd.chromiumapp.org/` is stable on every machine.
-5. `node test/run.mjs` for the pure parts; the rest is click-through (sign in, capture from a page, right-click on a selection, a link, the page; `tq` in the address bar; the badge after a save and in Settings; try `chrome://extensions` and a PDF — the page card should simply not appear).
+## Run it from source
 
-### Permissions (the store justifications)
+1. Clone this repository.
+2. In Chrome, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick this folder.
+3. Click the Tasqs icon and sign in with your own Tasqs account.
 
-`activeTab` + `scripting` — read the title, URL and selected text of the tab you invoke Quick Add on, only then. `contextMenus` — the right-click entries. `omnibox` — the `tq` keyword. `alarms` — the 15-minute badge refresh. `storage` — your sign-in token and preferences. `identity` — the OAuth sign-in window. Host `https://tasqs.com/*` — the API. No `tabs`, no `<all_urls>`, no content script, no remote code.
-
-### Server-side setup (once)
+The `key` in `manifest.json` gives a copy loaded this way a fixed extension id, which Tasqs already accepts for sign-in, so no setup is needed on your side.
 
 ```
-php tools/create-oauth-client.php --public --first-party "Tasqs Quick Add" \
-    "https://hpjnhmjgegghpfjficngmnfbcbefmghd.chromiumapp.org/"
+node test/run.mjs        # run the tests
+node scripts/build.mjs   # build dist/chrome.zip and dist/firefox.zip
 ```
-Copy the printed `client_id` into `src/config.js`.
 
-### Two extension ids
+The store package is the same source with the `key` line removed; the Chrome Web Store assigns its own id.
 
-The Chrome Web Store assigns its own id when the first version is uploaded (the store manifest must not carry a key — `scripts/build.mjs` strips it). After the first upload, read the store id from the dashboard and add its redirect URI (`https://<store-id>.chromiumapp.org/`) to the same OAuth client (`oauth_clients.redirect_uris`, newline-separated). Both ids then work: the pinned one for development, the store one for users.
+## Browsers
 
-## Build
+Built for Chrome (Manifest V3). The code is written to be Firefox-compatible and the build produces a Firefox package, but it is not yet listed for Firefox.
 
-```
-node scripts/build.mjs      # → dist/chrome.zip (upload to the Web Store), dist/firefox.zip
-```
+## Questions and problems
+
+Open an issue here, or write to us through [tasqs.com/contact.php](https://tasqs.com/contact.php). For a security concern, see [tasqs.com/security.php](https://tasqs.com/security.php).
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT. See `LICENSE`.
