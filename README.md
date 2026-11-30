@@ -56,9 +56,8 @@ src/popup.*          the Quick Add popup
 src/options.*        settings: account, badge
 test/run.mjs         tests for the parts that can run outside a browser
 scripts/build.mjs    builds the packages in dist/
+scripts/preview.mjs  screenshots of the popup's states, for checking layout changes (needs Playwright)
 ```
-
-`scripts/` and `store/` also hold a few tools and notes we use to prepare the store listing. They are not part of the extension.
 
 ## Run it from source
 
