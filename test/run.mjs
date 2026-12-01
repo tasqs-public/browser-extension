@@ -92,7 +92,22 @@ ok(typeof m.key === 'string' && m.key.length > 100, 'manifest key pinned (stable
 ok(!m.permissions.includes('tabs') && !(m.host_permissions || []).some((h) => h.includes('<all_urls>')), 'no tabs permission, no <all_urls>');
 ok(JSON.stringify(m.permissions.slice().sort()) === JSON.stringify(['activeTab', 'alarms', 'contextMenus', 'identity', 'omnibox', 'scripting', 'storage']), 'exact permission set (+alarms, omnibox)');
 ok(m.omnibox && m.omnibox.keyword === OMNIBOX_KEYWORD, 'manifest omnibox keyword matches omnibox.js');
-ok(m.commands._execute_action.suggested_key.default === 'Alt+Shift+T', 'shortcut Alt+Shift+T (not the Ctrl+Shift+T reopen-tab family)');
+// Chrome's own shortcuts always win over an extension's suggested key (1.0.1 shipped
+// Alt+Shift+T, which is Chrome's "focus the toolbar": the key was listed but did nothing).
+// The default must not be one of them. List: support.google.com/chrome/answer/157179.
+const CHROME_OWN_KEYS = ['Alt+Shift+T', 'Alt+Shift+B', 'Alt+Shift+A', 'Alt+Shift+I', 'Alt+F', 'Alt+E', 'Alt+D',
+  'Alt+Home', 'Alt+Left', 'Alt+Right', 'Ctrl+Shift+T', 'Ctrl+Shift+N', 'Ctrl+Shift+B', 'Ctrl+Shift+O',
+  'Ctrl+Shift+M', 'Ctrl+Shift+D', 'Ctrl+Shift+W', 'Ctrl+Shift+Q', 'Ctrl+Shift+J', 'Ctrl+Shift+I',
+  'Ctrl+Shift+C', 'Ctrl+Shift+G', 'Ctrl+Shift+R', 'Ctrl+Shift+A', 'Ctrl+Shift+Delete'];
+const shortcut = m.commands._execute_action.suggested_key.default;
+ok(shortcut === 'Alt+Shift+Q', 'shortcut is Alt+Shift+Q');
+ok(!CHROME_OWN_KEYS.includes(shortcut), 'shortcut is not one of Chrome\'s own (those cannot be overridden)');
+{
+  const keys = shortcut.split('+').map((k) => `<kbd>${k}</kbd>`).join('');
+  for (const f of ['src/popup.html', 'src/options.html'])
+    ok(readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes(keys), `${f} shows the manifest's shortcut`);
+  ok(m.description.includes(shortcut) && readFileSync(new URL('../README.md', import.meta.url), 'utf8').includes(shortcut), 'description and README name the same shortcut');
+}
 ok(!m.content_scripts, 'no persistent content script');
 ok(m.description.length <= 132, 'manifest description within the store\'s 132 chars');
 

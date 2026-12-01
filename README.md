@@ -8,7 +8,7 @@ This repository is the complete source of the published extension. It is here so
 
 ## What it does
 
-- **Toolbar button**, or `Alt+Shift+T`: opens Quick Add. The page's title and link come along, and text you had selected can become the description.
+- **Toolbar button**, or `Alt+Shift+Q`: opens Quick Add. The page's title and link come along, and text you had selected can become the description.
 - **Right-click → Add to Tasqs** on selected text, a link, or the page.
 - **Address bar**: type `tq`, a space, the task, and press Enter. It saves without opening anything.
 - **Badge**: the toolbar icon shows how many tasks are due today (or what is left on your Shortlist). Blank at zero, and it can be turned off.

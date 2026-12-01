@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Tasqs Quick Add",
-  "version": "1.0.1",
-  "description": "Add a task to Tasqs from any page: toolbar button, Alt+Shift+T, right-click, or type tq in the address bar. Free on every plan.",
+  "version": "1.0.2",
+  "description": "Add a task to Tasqs from any page: toolbar button, Alt+Shift+Q, right-click, or type tq in the address bar. Free on every plan.",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhAsEVR+zYZTi+rrFVvwlTDKSw5jgT/brSOiZyQSATfjt2PDgf8oWywW0SHJiWxWFCZvspm2ArTnC6LQrC4yH2XD3X9OcwPndw92TQAbs2cLRb5U2TwnJ7fikRRrZ31g9Y5PVC0UT1+U+ailBkX4vTEf+rQji8vn82xCXXr31mKrSzIYahE8p8NDuMPJIPG7I3t2Evlzonzie3JKVpNkATB1cspkTo09o/XN/PCaFWW8BaJ0zR/AzrseuAOm0Q2Xwu6fZn50Me8DNikUHRhVl5CdhxG/bpv1dQR145k85zq/P1xMAy2tg+9ZABOxTuEKhY8GTOdfu0adGBzkNz08gWQIDAQAB",
   "icons": {
@@ -45,7 +45,7 @@
   "commands": {
     "_execute_action": {
       "suggested_key": {
-        "default": "Alt+Shift+T"
+        "default": "Alt+Shift+Q"
       },
       "description": "Open Quick Add"
     }
